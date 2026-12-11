@@ -8,36 +8,16 @@
 # amb json.dump i json.load. Fes servir ensure_ascii=False per als accents.
 # El diccionari següent s'ha de recuperar igual, incloent-hi True com a bool.
 # Cas límit, {} es recupera com {}.
-configuracio = {"dispositiu": "Estació UAB", "actiu": True, "periode_s": 5}
-import json
+def desar_configuracio(ruta, configuracio):
+    """Desa dades natives de Python en JSON UTF-8."""
+    with open(ruta, "w", encoding="utf-8") as fitxer:
+        json.dump(configuracio, fitxer, ensure_ascii=False, indent=2)
 
 
-def desar_configuracio(ruta: str, configuracio: dict) -> None:
-  """Desa un diccionari de configuració en un fitxer JSON amb codificació UTF-8."""
-  with open(ruta, "w", encoding="utf-8") as fitxer:
-    json.dump(configuracio, fitxer, ensure_ascii=False, indent=2)
-
-
-def llegir_configuracio(ruta: str) -> dict:
-  """Llegeix i retorna el diccionari de configuració des d'un fitxer JSON."""
-  with open(ruta, "r", encoding="utf-8") as fitxer:
-    dades = json.load(fitxer)
-  return dades
-
-if __name__ == "__main__":
-  configuracio = {"dispositiu": "Estació UAB", "actiu": True, "periode_s": 5}
-  ruta_prova = "configuracio.json"
-
-  desar_configuracio(ruta_prova, configuracio)
-  recuperada = llegir_configuracio(ruta_prova)
-
-  assert recuperada == configuracio
-  assert isinstance(recuperada["actiu"], bool) and recuperada["actiu"] is True
-  assert llegir_configuracio_buit := True
-
-  desar_configuracio(ruta_prova, {})
-  assert llegir_configuracio(ruta_prova) == {}
-  print("Totes les comprovacions han passat correctament.")
+def llegir_configuracio(ruta):
+    """Recupera el valor JSON del fitxer."""
+    with open(ruta, "r", encoding="utf-8") as fitxer:
+        return json.load(fitxer)
 
 # Exercici 2 - Bàsic - Mitjana d'un històric
 # Implementa mitjana_historic(ruta). El JSON conté una llista de diccionaris
