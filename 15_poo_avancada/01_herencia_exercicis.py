@@ -31,6 +31,8 @@
 # Tots quatre intents han de ser rebutjats i l'històric ha de continuar buit.
 
 
+
+
 # Exercici 3 - Intermedi - Polimorfisme i còpies
 # Implementa obtenir_lectures() a Sensor perquè retorni una còpia de _lectures.
 # Crea nous T1 i H1. Registra [20.0, 24.0] a T1 i [40.0, 60.0] a H1.
